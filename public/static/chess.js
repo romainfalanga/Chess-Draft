@@ -574,6 +574,19 @@ class ChessGame {
       turnElement.className = `current-turn ${this.currentPlayer}`;
     }
 
+    // Update player info active state
+    const whiteInfo = document.getElementById('white-info');
+    const blackInfo = document.getElementById('black-info');
+    if (whiteInfo && blackInfo) {
+      if (this.currentPlayer === 'white') {
+        whiteInfo.classList.add('active');
+        blackInfo.classList.remove('active');
+      } else {
+        blackInfo.classList.add('active');
+        whiteInfo.classList.remove('active');
+      }
+    }
+
     if (piecesElement && this.gamePhase === 'setup') {
       const pieces = this.currentPlayer === 'white' ? this.whitePiecesToPlace : this.blackPiecesToPlace;
       piecesElement.innerHTML = '<h3>Pièces à placer:</h3>';
